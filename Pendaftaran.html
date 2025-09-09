@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Mafia Silent</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: red;
+    }
+    form {
+      max-width: 420px;
+      margin: auto;
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px red;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      text-align: left;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    button {
+      background: red;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkred;
+    }
+    .welcome {
+      display: none;
+      margin-top: 40px;
+    }
+    .rules {
+      margin-top: 30px;
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px red;
+    }
+    .welcome h1 {
+      color: lime;
+      text-shadow: 0 0 10px lime;
+    }
+    .bukti {
+      margin-top: 20px;
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px dashed lime;
+      text-align: left;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bukti h3 {
+      text-align: center;
+      color: yellow;
+    }
+    .wa-btn {
+      margin-top: 20px;
+      background: lime;
+      color: black;
+      font-weight: bold;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 220px;
+    }
+    .wa-btn:hover {
+      background: yellow;
+    }
+  </style>
+</head>
+<body>
+  <!-- Halaman Form -->
+  <div class="form-container">
+    <h1>Form Pendaftaran Guild</h1>
+    <h2>Mafia Silent</h2>
+    <form id="daftarForm">
+      <label>Nama Asli:</label>
+      <input type="text" name="nama" required>
+
+      <label>Umur:</label>
+      <input type="number" name="umur" min="15" max="60" required>
+
+      <label>Gender:</label>
+      <select name="gender" required>
+        <option value="">-- Pilih Gender --</option>
+        <option value="Cewek">Cewek</option>
+        <option value="Cowok">Cowok</option>
+      </select>
+
+      <label>Provinsi:</label>
+      <select name="provinsi" required>
+        <option value="">-- Pilih Provinsi --</option>
+        <option>Aceh</option>
+        <option>Sumatera Utara</option>
+        <option>Sumatera Barat</option>
+        <option>Riau</option>
+        <option>Kepulauan Riau</option>
+        <option>Jambi</option>
+        <option>Bengkulu</option>
+        <option>Sumatera Selatan</option>
+        <option>Kepulauan Bangka Belitung</option>
+        <option>Lampung</option>
+        <option>Banten</option>
+        <option>DKI Jakarta</option>
+        <option>Jawa Barat</option>
+        <option>Jawa Tengah</option>
+        <option>DI Yogyakarta</option>
+        <option>Jawa Timur</option>
+        <option>Bali</option>
+        <option>Nusa Tenggara Barat</option>
+        <option>Nusa Tenggara Timur</option>
+        <option>Kalimantan Barat</option>
+        <option>Kalimantan Tengah</option>
+        <option>Kalimantan Selatan</option>
+        <option>Kalimantan Timur</option>
+        <option>Kalimantan Utara</option>
+        <option>Sulawesi Utara</option>
+        <option>Sulawesi Tengah</option>
+        <option>Sulawesi Selatan</option>
+        <option>Sulawesi Tenggara</option>
+        <option>Gorontalo</option>
+        <option>Sulawesi Barat</option>
+        <option>Maluku</option>
+        <option>Maluku Utara</option>
+        <option>Papua</option>
+        <option>Papua Barat</option>
+        <option>Papua Selatan</option>
+        <option>Papua Tengah</option>
+        <option>Papua Pegunungan</option>
+      </select>
+
+      <label>Nickname Free Fire:</label>
+      <input type="text" name="nickname" required>
+
+      <button type="submit">Daftar</button>
+    </form>
+  </div>
+
+  <!-- Halaman Welcome -->
+  <div class="welcome" id="welcomePage">
+    <h1>🎉 Congratulations! 🎉</h1>
+    <h2>Anda telah resmi masuk ke komunitas <span style="color:red;">Mafia Silent</span></h2>
+
+    <div class="rules">
+      <h3>⚠️ Pemberitahuan Penting ⚠️</h3>
+      <p>Dilarang keluar dari komunitas tanpa sepengetahuan admin.</p>
+      <p>Jika ingin keluar, anda wajib memberikan alasan yang jelas.</p>
+    </div>
+
+    <div class="bukti" id="buktiPendaftaran">
+      <h3>📜 Bukti Pendaftaran 📜</h3>
+      <p><strong>Nama:</strong> <span id="outNama"></span></p>
+      <p><strong>Umur:</strong> <span id="outUmur"></span></p>
+      <p><strong>Gender:</strong> <span id="outGender"></span></p>
+      <p><strong>Provinsi:</strong> <span id="outProvinsi"></span></p>
+      <p><strong>Nickname FF:</strong> <span id="outNickname"></span></p>
+    </div>
+
+    <button class="wa-btn" onclick="shareWhatsApp()">📲 Share ke WhatsApp</button>
+  </div>
+
+  <script>
+    const form = document.getElementById("daftarForm");
+    const formContainer = document.querySelector(".form-container");
+    const welcomePage = document.getElementById("welcomePage");
+
+    let nama, umur, gender, provinsi, nickname;
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      nama = form.nama.value;
+      umur = parseInt(form.umur.value);
+      gender = form.gender.value;
+      provinsi = form.provinsi.value;
+      nickname = form.nickname.value;
+
+      // Validasi khusus gender
+      if (gender === "Cewek" && umur < 15) {
+        alert("Minimal umur untuk Cewek adalah 15 tahun!");
+        return;
+      }
+      if (gender === "Cowok" && umur < 17) {
+        alert("Minimal umur untuk Cowok adalah 17 tahun!");
+        return;
+      }
+
+      // Sembunyikan form, tampilkan halaman welcome
+      formContainer.style.display = "none";
+      welcomePage.style.display = "block";
+
+      // Tampilkan data pendaftaran (bukti)
+      document.getElementById("outNama").textContent = nama;
+      document.getElementById("outUmur").textContent = umur + " tahun";
+      document.getElementById("outGender").textContent = gender;
+      document.getElementById("outProvinsi").textContent = provinsi;
+      document.getElementById("outNickname").textContent = nickname;
+    });
+
+    function shareWhatsApp() {
+      const text = `📜 Bukti Pendaftaran Mafia Silent 📜
+Nama: ${nama}
+Umur: ${umur} tahun
+Gender: ${gender}
+Provinsi: ${provinsi}
+Nickname FF: ${nickname}
+🎉 Selamat bergabung dengan komunitas Mafia Silent! 🎉`;
+
+      const encodedText = encodeURIComponent(text);
+      const url = `https://wa.me/?text=${encodedText}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
